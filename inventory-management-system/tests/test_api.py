@@ -1,5 +1,6 @@
 import pytest
-from app import app, inventory
+from app import app
+from data.inventory_data import inventory
 
 
 @pytest.fixture
