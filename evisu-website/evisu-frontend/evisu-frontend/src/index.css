@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #f4f5f6;
+  --color-chalk: #070809;
+  --color-stitch: #bec5ca;
+  --color-wash: #202326;
+  --color-surface: #0d0f10;
+  --color-surface-raised: #151719;
+  --font-sans: "Helvetica Neue", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Arial Black", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-chalk text-ink antialiased;
+  min-width: 320px;
+  margin: 0;
+  background:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+    #070809;
+  background-size: 56px 56px;
+}
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #d4d8dc; outline-offset: 3px; }
+
+.page-shell { @apply mx-auto max-w-7xl px-4 pb-20 pt-5 sm:px-6 lg:px-8; }
+.panel { @apply rounded-2xl border border-white/[0.08] bg-surface/95 shadow-[0_18px_50px_rgba(0,0,0,.32)]; }
+.soft-card { @apply rounded-2xl border border-white/[0.07] bg-surface-raised/85 shadow-[0_10px_30px_rgba(0,0,0,.24)]; }
+.eyebrow { @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.035] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60; }
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 31rem;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 1.25rem;
+  background: #151719;
+  box-shadow: 0 24px 70px rgba(0,0,0,.42);
+}
+.hero-card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    linear-gradient(90deg, rgba(8,9,10,.96) 0%, rgba(8,9,10,.78) 42%, rgba(8,9,10,.12) 78%),
+    linear-gradient(0deg, rgba(8,9,10,.72), transparent 45%);
+}
+.hero-card::after {
+  content:"";
+  position:absolute;
+  inset:12px;
+  z-index:2;
+  border:1px solid rgba(255,255,255,.055);
+  border-radius:.8rem;
+  pointer-events:none;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold uppercase tracking-[0.08em] text-chalk transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40;
+  background: linear-gradient(180deg, #eff1f3 0%, #aeb4ba 100%);
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: 0 8px 24px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.8);
+}
+.btn:not(:disabled):hover { transform: translateY(-2px); filter: brightness(1.07); }
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.045] px-4 py-2.5 text-sm font-semibold text-ink transition-all duration-200;
+}
+.btn-ghost:hover { border-color: rgba(212,216,220,.45); background: rgba(255,255,255,.08); }
+.input { @apply w-full rounded-xl border border-white/10 bg-black/25 px-3.5 py-3 text-ink outline-none transition placeholder:text-white/30 focus:border-white/35 focus:ring-2 focus:ring-white/[0.08]; }
+.stitch { border: 1px dashed rgba(212,216,220,.28); border-radius: 0.75rem; }
+
+.product-card {
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:.55rem;
+  background:#0d0f10;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.product-card:hover { transform: translateY(-5px); border-color:rgba(212,216,220,.28); box-shadow:0 18px 38px rgba(0,0,0,.38); }
+.product-card img { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.product-card:hover img { transform: scale(1.035); }
+
+.brand-mark {
+  display:block;
+  width:5.25rem; height:3rem;
+  border-radius:.35rem;
+  object-fit:contain;
+  object-position:center;
+  background:#090a0b;
+  padding:.12rem;
+  box-shadow:0 6px 16px rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.nav-glass { background:rgba(9,10,11,.78); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+.category-track { scrollbar-width:none; }
+.category-track::-webkit-scrollbar { display:none; }
+
+@media (max-width: 639px) {
+  .hero-card { min-height: 30rem; }
+  .hero-card::before { background:linear-gradient(90deg,rgba(8,9,10,.94),rgba(8,9,10,.28)),linear-gradient(0deg,rgba(8,9,10,.88),transparent 70%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  .product-card, .product-card img, .btn { transition:none; }
+}
